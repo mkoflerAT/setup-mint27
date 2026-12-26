@@ -27,42 +27,18 @@ cd setup-mint27
 sudo ./setup.sh
 ```
 
-Danach neu starten, damit Formate und ein eventuell neuer Kernel aktiv sind.
-
-`setup.sh` stellt die Formate ein und kann beliebig oft ausgeführt werden:
-
-| Einstellung | Locale | Ergebnis |
-|---|---|---|
-| Sprache | `en_US` | Englisch |
-| Datum und Zeit | `de_DE` | 26.12.2026, Monats- und Wochentagsnamen auf Deutsch |
-| Zahlen, Währung, Papier, Maße | `de_AT` | 1.234,56, EUR, A4, metrisch |
-
-Das Datum verwendet `de_DE`, weil `de_AT` unter Linux das Format 2026-12-26 liefert.
+Danach neu starten.
 
 ## 3. Kontrolle
 
 ```bash
-locale          # Formate
-date +%x        # Datum, z. B. 26.12.2026
-lsblk -f        # crypto_LUKS muss bei der Systempartition erscheinen
+locale           # Formate
+date +%x         # 26.12.2026
+lsblk -f         # crypto_LUKS bei der Systempartition
+./check-gpu.sh   # Grafikkarte
 ```
 
-## 4. Grafikkarte (AMD RX 9060 XT)
-
-Kein eigener Treiber nötig: Kernel 7.0, Firmware und Mesa aus den normalen Paketquellen unterstützen die Karte. Nach dem Neustart prüfen:
-
-```bash
-./check-gpu.sh
-```
-
-Das Skript ändert nichts am System. Für die Kernel-Meldungen fragt es nach dem sudo-Passwort.
-
-Nicht aus dem Mint-22-Setup übernehmen:
-
-- **`linux-oem-24.04`:** verweist auf Mint 27 nur noch auf den normalen Kernel.
-- **Firmware aus dem Git-Repository nach `/lib/firmware` kopieren:** Der Kernel bevorzugt diese unkomprimierten Dateien gegenüber den `.zst`-Dateien aus dem Paket. Spätere Firmware-Updates bleiben dann wirkungslos.
-
-## 5. Zusätzliche Programme
+## 4. Zusätzliche Programme
 
 GPU Screen Recorder zum Aufzeichnen von Spielevideos (schlanke Alternative zu OBS Studio):
 
@@ -97,7 +73,7 @@ HandBrake zum Rippen von DVDs:
     sudo apt install libdvd-pkg handbrake
     sudo dpkg-reconfigure libdvd-pkg   # baut libdvdcss2 und installiert es
 
-## 6. NAS und VeraCrypt
+## 5. NAS und VeraCrypt
 
 NAS-Freigabe mit den VeraCrypt-Volumes manuell mounten (`<NAS-IP>` ersetzen, Zugangsdaten stehen in `/root/.cifs`):
 
