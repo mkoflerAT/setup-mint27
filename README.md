@@ -2,7 +2,7 @@
 
 Installation und Ersteinrichtung von Linux Mint 27: Oberfläche auf Englisch, Formate für Österreich.
 
-> **Achtung:** Bei dieser Installation wird die ganze Festplatte gelöscht. Vorher ein Backup machen und prüfen, dass es lesbar ist.
+> **Achtung:** Bei dieser Installation wird die ganze Festplatte gelöscht. **Vorher ein Backup machen!**
 
 ## 1. Installation
 
@@ -11,10 +11,10 @@ Installation und Ersteinrichtung von Linux Mint 27: Oberfläche auf Englisch, Fo
 | 1 | Sprache / Format | English / Denmark |
 | 2 | Zeitzone | Europe/Vienna |
 | 3 | Tastatur | German (Austria), Variante "no dead keys" |
-| 4 | Benutzer | Name, Computername, Username, Passwort; "Encrypt my home folder" **aus** (Schritt 7 reicht) |
+| 4 | Benutzer | Name, Computername, Username, Passwort; "Encrypt my home folder" **aus** |
 | 5 | Installationsart | Automated Installation (ganze Festplatte) |
 | 6 | Löschwarnung | Laufwerk kontrollieren |
-| 7 | Advanced options | "Encrypt the system partition" **ein**, Passphrase sicher aufbewahren |
+| 7 | Advanced options | "Encrypt the system partition" **ein**, starke Passphrase |
 | 8 | Zusammenfassung | Install |
 
 ## 2. Nach der Installation
@@ -40,25 +40,14 @@ lsblk -f         # crypto_LUKS bei der Systempartition
 
 ## 4. Zusätzliche Programme
 
-GPU Screen Recorder zum Aufzeichnen von Spielevideos (schlanke Alternative zu OBS Studio):
-
-    flatpak install flathub com.dec05eba.gpu_screen_recorder
-    flatpak run com.dec05eba.gpu_screen_recorder
-
-Beim ersten Start einstellen:
-  - Fenster/Monitor: Spielfenster oder ganzer Monitor
-  - Video-Codec: AV1 oder HEVC, sonst H.264
-  - Audio: Standard-Ausgabe, bei Bedarf zusätzlich das Mikrofon
-  - Hotkeys: Start/Stopp und Replay-Buffer speichern
-
-FreeFileSync zum Synchronisieren von Ordnern (aktuelle Version siehe https://freefilesync.org/download.php):
+FreeFileSync zum Synchronisieren von Ordnern:
 
     cd ~/Downloads
     wget https://freefilesync.org/download/FreeFileSync_14.14_Linux_x86_64.tar.gz
     tar xvzf FreeFileSync_14.14_Linux_x86_64.tar.gz
     chmod 700 FreeFileSync_14.14_Install.run
     ./FreeFileSync_14.14_Install.run
-
+   
 JDownloader zum Herunterladen von YouTube-Videos:
 
     flatpak install flathub org.jdownloader.JDownloader
@@ -68,6 +57,18 @@ QDirStat zum Anzeigen der Speicherbelegung:
 
     sudo apt install qdirstat
 
+GPU Screen Recorder zum Aufzeichnen von Spielevideos (schlanke Alternative zu OBS Studio):
+
+    flatpak install flathub com.dec05eba.gpu_screen_recorder
+    flatpak run com.dec05eba.gpu_screen_recorder
+
+Beim ersten Start einstellen:
+  - Auf neue Oberfläche wechseln (einfachere Bedienung)
+  - Fenster/Monitor: Spielfenster oder ganzer Monitor
+  - Video-Codec: AV1 oder HEVC, sonst H.264
+  - Audio: Standard-Ausgabe, bei Bedarf zusätzlich das Mikrofon
+  - Hotkeys: Start/Stopp und Replay-Buffer speichern
+
 HandBrake zum Rippen von DVDs:
 
     sudo apt install libdvd-pkg handbrake
@@ -75,7 +76,7 @@ HandBrake zum Rippen von DVDs:
 
 ## 5. NAS und VeraCrypt
 
-NAS-Freigabe mit den VeraCrypt-Volumes manuell mounten (`<NAS-IP>` ersetzen, Zugangsdaten stehen in `/root/.cifs`):
+NAS-Freigabe mit den VeraCrypt-Volumes manuell mounten (`<NAS-IP>` ersetzen, Zugangsdaten in `/root/.cifs`):
 
     sudo apt install cifs-utils
     sudo mkdir -p /home/nas-home/
