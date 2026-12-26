@@ -78,3 +78,49 @@ Nicht aus dem Mint-22-Setup übernehmen:
 
 - **`linux-oem-24.04`:** verweist auf Mint 27 nur noch auf den normalen Kernel.
 - **Firmware aus dem Git-Repository nach `/lib/firmware` kopieren:** Der Kernel bevorzugt diese unkomprimierten Dateien gegenüber den `.zst`-Dateien aus dem Paket. Spätere Firmware-Updates bleiben dann wirkungslos.
+
+## 5. Zusätzliche Programme
+
+GPU Screen Recorder zum Aufzeichnen von Spielevideos (schlanke Alternative zu OBS Studio):
+
+    flatpak install flathub com.dec05eba.gpu_screen_recorder
+    flatpak run com.dec05eba.gpu_screen_recorder
+
+Beim ersten Start einstellen:
+  - Fenster/Monitor: Spielfenster oder ganzer Monitor
+  - Video-Codec: AV1 oder HEVC, sonst H.264
+  - Audio: Standard-Ausgabe, bei Bedarf zusätzlich das Mikrofon
+  - Hotkeys: Start/Stopp und Replay-Buffer speichern
+
+FreeFileSync zum Synchronisieren von Ordnern (aktuelle Version siehe https://freefilesync.org/download.php):
+
+    cd ~/Downloads
+    wget https://freefilesync.org/download/FreeFileSync_14.14_Linux_x86_64.tar.gz
+    tar xvzf FreeFileSync_14.14_Linux_x86_64.tar.gz
+    chmod 700 FreeFileSync_14.14_Install.run
+    ./FreeFileSync_14.14_Install.run
+
+JDownloader zum Herunterladen von YouTube-Videos:
+
+    flatpak install flathub org.jdownloader.JDownloader
+    flatpak run org.jdownloader.JDownloader
+
+QDirStat zum Anzeigen der Speicherbelegung:
+
+    sudo apt install qdirstat
+
+HandBrake zum Rippen von DVDs:
+
+    sudo apt install libdvd-pkg handbrake
+    sudo dpkg-reconfigure libdvd-pkg   # baut libdvdcss2 und installiert es
+
+## 6. NAS und VeraCrypt
+
+NAS-Freigabe mit den VeraCrypt-Volumes manuell mounten (`<NAS-IP>` ersetzen, Zugangsdaten stehen in `/root/.cifs`):
+
+    sudo apt install cifs-utils
+    sudo mkdir -p /home/nas-home/
+    sudo mount -t cifs //<NAS-IP>/home /home/nas-home/ -o credentials=/root/.cifs
+
+Zu VeraCrypt-Mounts siehe:
+  - https://github.com/veracrypt/VeraCrypt/issues/23
