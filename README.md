@@ -6,33 +6,16 @@ Installation und Ersteinrichtung von Linux Mint 27: Oberfläche auf Englisch, Fo
 
 ## 1. Installation
 
-Die Schritte in dieser Reihenfolge durchgehen (Live Installer von Mint 27). Geschrieben wird erst nach dem Klick auf "Install" auf der letzten Seite.
-
-1. **Sprache:** English, **Format:** Denmark
-
-   Englisch mit österreichischem Format gibt es im Installer nicht. Dänemark kommt am nächsten (Dezimalkomma, A4, metrisch) und wird später durch `setup.sh` ersetzt.
-2. **Zeitzone:** Europe/Vienna
-3. **Tastatur:** German (Austria), Variante **German (Austria, no dead keys)**
-
-   Im Testfeld `y`, `z`, `ß`, `@` und `^` ausprobieren. Das Layout muss stimmen, bevor Passwörter vergeben werden.
-4. **Benutzer:** Name, Computername, Username und Passwort festlegen
-
-   **"Encrypt my home folder" nicht auswählen** (ist standardmäßig aus). Begründung siehe unten.
-5. **Installationsart:** Automated Installation, also die ganze Festplatte verwenden
-
-   Bei mehreren Laufwerken genau prüfen, dass das richtige ausgewählt ist. Bei "Manual Partitioning" fehlt der Schalter für die Festplattenverschlüsselung.
-6. **Warnung bestätigen:** Der Installer nennt das Laufwerk, das gelöscht wird. Noch einmal kontrollieren.
-7. **Advanced options: "Encrypt the system partition" einschalten** (ist standardmäßig aus)
-
-   Eine lange Passphrase wählen und im Passwortmanager auf einem anderen Gerät speichern. Sie wird bei jedem Start abgefragt. Ohne Passphrase sind die Daten verloren.
-8. **Zusammenfassung** kontrollieren, installieren und neu starten.
-
-### Warum nicht das Home-Verzeichnis verschlüsseln?
-
-- Die Festplattenverschlüsselung schützt das Home-Verzeichnis bereits. Beides zusammen verschlüsselt doppelt und kostet Leistung.
-- Die Home-Verschlüsselung allein schützt nur `/home/<user>`. System, Logs und temporäre Dateien außerhalb davon bleiben lesbar.
-- Sie begrenzt die Länge von Dateinamen auf rund 143 Zeichen.
-- Sie macht Backups, Wiederherstellung und SSH-Logins mit Schlüssel komplizierter, weil das Verzeichnis erst nach der Anmeldung entschlüsselt ist.
+| # | Schritt | Auswahl |
+|---|---|---|
+| 1 | Sprache / Format | English / Denmark |
+| 2 | Zeitzone | Europe/Vienna |
+| 3 | Tastatur | German (Austria), Variante "no dead keys" |
+| 4 | Benutzer | Name, Computername, Username, Passwort; "Encrypt my home folder" **aus** (Schritt 7 reicht) |
+| 5 | Installationsart | Automated Installation (ganze Festplatte) |
+| 6 | Löschwarnung | Laufwerk kontrollieren |
+| 7 | Advanced options | "Encrypt the system partition" **ein**, Passphrase sicher aufbewahren |
+| 8 | Zusammenfassung | Install |
 
 ## 2. Nach der Installation
 
