@@ -84,3 +84,12 @@ NAS-Freigabe mit den VeraCrypt-Volumes manuell mounten (`<NAS-IP>` ersetzen, Zug
 
 Zu VeraCrypt-Mounts siehe:
   - https://github.com/veracrypt/VeraCrypt/issues/23
+
+## 6. SSH-Schlüssel
+
+Schlüssel erzeugen (ECDSA P-384, mit Passphrase) und auf den Server kopieren (`user@server` anpassen):
+
+```bash
+ssh-keygen -t ecdsa -b 384 -a 100 -C "$USER@$(hostname -s)" -f ~/.ssh/id_ecdsa_$(hostname -s)
+ssh-copy-id -i ~/.ssh/id_ecdsa_$(hostname -s).pub user@server
+```
