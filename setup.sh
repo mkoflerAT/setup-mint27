@@ -34,7 +34,7 @@ echo "Setze Nemo-Datumsformat auf ISO (24h) ..."
 DESKTOP_USER="${SUDO_USER:-root}"
 USER_BUS="/run/user/$(id -u "$DESKTOP_USER")/bus"
 if [[ "$DESKTOP_USER" == "root" || ! -S "$USER_BUS" ]] ||
-  ! sudo -H -u "$DESKTOP_USER" DBUS_SESSION_BUS_ADDRESS="unix:path=$USER_BUS" \
+  ! sudo -H -u "$DESKTOP_USER" env DBUS_SESSION_BUS_ADDRESS="unix:path=$USER_BUS" \
     gsettings set org.nemo.preferences date-format 'iso'; then
   echo "Nemo-Datumsformat nicht gesetzt. Bitte als normaler Benutzer am Desktop ausführen:" >&2
   echo "  gsettings set org.nemo.preferences date-format 'iso'" >&2
