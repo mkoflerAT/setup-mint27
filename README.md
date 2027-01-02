@@ -29,6 +29,12 @@ sudo ./setup.sh
 
 Danach neu starten.
 
+Nur das Nemo-Datumsformat (ISO mit 24h) ohne Skript setzen, als normaler Benutzer **ohne** `sudo`:
+
+```bash
+gsettings set org.nemo.preferences date-format 'iso'
+```
+
 ## 3. Kontrolle
 
 ```bash
