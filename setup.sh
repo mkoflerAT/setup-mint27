@@ -28,4 +28,16 @@ update-locale \
   LC_NAME="$FORMAT_LOCALE" \
   LC_IDENTIFICATION="$FORMAT_LOCALE"
 
+echo "Setze Nemo-Datumsformat auf ISO (24h) ..."
+# gsettings gilt pro Benutzer: daher nicht als root, sondern in der Sitzung des
+# aufrufenden Benutzers ausführen.
+DESKTOP_USER="${SUDO_USER:-root}"
+USER_BUS="/run/user/$(id -u "$DESKTOP_USER")/bus"
+if [[ "$DESKTOP_USER" == "root" || ! -S "$USER_BUS" ]] ||
+  ! sudo -H -u "$DESKTOP_USER" DBUS_SESSION_BUS_ADDRESS="unix:path=$USER_BUS" \
+    gsettings set org.nemo.preferences date-format 'iso'; then
+  echo "Nemo-Datumsformat nicht gesetzt. Bitte als normaler Benutzer am Desktop ausführen:" >&2
+  echo "  gsettings set org.nemo.preferences date-format 'iso'" >&2
+fi
+
 echo "Fertig. Bitte ab- und wieder anmelden, dann mit 'locale' prüfen."
